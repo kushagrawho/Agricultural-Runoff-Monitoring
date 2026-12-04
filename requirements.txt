@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+numpy
+joblib
+matplotlib
+scipy
+scikit-learn
+rasterio
+python-multipart
+pillow
+
+earthengine-api
+geemap
+google-auth
+google-auth-oauthlib
+google-auth-httplib2
