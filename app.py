@@ -1,15 +1,16 @@
 from pathlib import Path
+from urllib.parse import quote
+from urllib.request import Request, urlopen
 import tempfile
 import os
 import numpy as np
-
 from fastapi import FastAPI, UploadFile, File, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
-
 from inference import predict_runoff_risk
 from pydantic import BaseModel
 from gee_fetch import fetch_satellite_npy
+import json
 
 
 # --------------------------------------------------
@@ -49,11 +50,7 @@ app.add_middleware(
 
 @app.get("/")
 def root():
-
-    return {
-        "status": "running",
-        "message": "Runoff Prediction API"
-    }
+    return FileResponse("index.html")
 
 
 # --------------------------------------------------
@@ -75,7 +72,7 @@ def get_samples():
 
         preview_path = (
             PREVIEWS_DIR /
-            f"{stem}.png"
+            f"{stem}.jpg"
         )
 
         samples.append(
@@ -128,7 +125,48 @@ def download_file(filename: str):
         media_type="application/octet-stream"
     )
 
+# --------------------------------------------------
+# SEARCH LOCATION
+# --------------------------------------------------
 
+@app.get("/search-location")
+def search_location(q: str):
+
+    if len(q.strip()) < 3:
+        return []
+
+    try:
+
+        url = (
+            "https://nominatim.openstreetmap.org/search"
+            f"?q={quote(q)}&format=json&limit=5&countrycodes=in"
+        )
+
+        request = Request(
+            url,
+            headers={
+                "User-Agent": "AgriculturalRunoffMonitoring/1.0"
+            }
+        )
+
+        with urlopen(request, timeout=10) as response:
+            places = json.loads(response.read().decode("utf-8"))
+
+        return [
+            {
+                "display_name": place["display_name"],
+                "lat": place["lat"],
+                "lon": place["lon"]
+            }
+            for place in places
+        ]
+
+    except Exception as e:
+
+        raise HTTPException(
+            status_code=500,
+            detail=f"Location search failed: {str(e)}"
+        )
 # --------------------------------------------------
 # PREDICT
 # --------------------------------------------------
@@ -198,12 +236,13 @@ def predict_location(
 
     try:
 
+
         np_array = fetch_satellite_npy(
             req.latitude,
             req.longitude,
-            req.date,
-            req.time
+            req.date
         )
+
 
         with tempfile.NamedTemporaryFile(
                 delete=False,

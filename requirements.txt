@@ -4,7 +4,7 @@ numpy
 joblib
 matplotlib
 scipy
-scikit-learn
+scikit-learn==1.7.2
 rasterio
 python-multipart
 pillow
@@ -14,3 +14,4 @@ geemap
 google-auth
 google-auth-oauthlib
 google-auth-httplib2
+kagglehub

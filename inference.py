@@ -1,7 +1,7 @@
 from pathlib import Path
 import io
 import base64
-
+import kagglehub
 import joblib
 import matplotlib
 matplotlib.use("Agg")
@@ -86,10 +86,13 @@ RISK_NORM = BoundaryNorm(
 # MODEL LOADING
 # --------------------------------------------------
 
-MODEL = joblib.load(
-    "model/model.joblib"
-)
+MODEL_HANDLE = "arjavpatil/agrifrunoff-rf-model/scikitLearn/default/1"
 
+MODEL_DIR = kagglehub.model_download(MODEL_HANDLE)
+
+MODEL_FILE = Path(MODEL_DIR) / "model.joblib"
+
+MODEL = joblib.load(MODEL_FILE)
 
 # --------------------------------------------------
 # IMAGE LOADING

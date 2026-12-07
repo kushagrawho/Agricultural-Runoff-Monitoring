@@ -1,9 +1,10 @@
+
 import os
 import json
 import ee
 import geemap
 import numpy as np
-
+from datetime import datetime, timedelta
 
 def initialize_gee():
 
@@ -19,14 +20,15 @@ def initialize_gee():
     ee.Initialize(credentials)
 
 
-initialize_gee()
-
-
 def fetch_satellite_npy(
         lat,
         lon,
         date,
 ):
+
+    # Initialize Google Earth Engine only when
+    # satellite data is actually requested.
+    initialize_gee()
 
     point = ee.Geometry.Point(
         [lon, lat]
@@ -41,7 +43,7 @@ def fetch_satellite_npy(
         .filterBounds(region)
         .filterDate(
             date,
-            date
+            (datetime.strptime(date, "%Y-%m-%d") + timedelta(days=1)).strftime("%Y-%m-%d")
         )
         .filter(
             ee.Filter.lt(
@@ -55,9 +57,9 @@ def fetch_satellite_npy(
         .first()
     )
 
-    if image is None:
+    if image.getInfo() is None:
         raise Exception(
-            "No satellite image found"
+            "No satellite image found for the selected date and location"
         )
 
     image = image.clip(region)
