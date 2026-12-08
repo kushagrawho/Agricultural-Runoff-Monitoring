@@ -1,155 +1,250 @@
 # 🌾 Agricultural Runoff Monitoring Using Satellite Images
 
-An AI/ML-based web application that analyzes satellite imagery to identify agricultural land conditions and estimate potential surface runoff risk using a pre-trained machine learning model.
+<div align="center">
 
-The application allows users to upload satellite data in `.npy` format and view visual results such as vegetation indices, water-related information, land-cover classification, and runoff-risk maps.
+![Project Banner](screenshots/project-banner.png)
 
----
+### AI-Powered Satellite Image Analysis for Agricultural Runoff Risk Assessment
 
-## 📌 Table of Contents
+An intelligent environmental monitoring application that uses satellite imagery and machine learning to classify land cover and estimate potential agricultural runoff risk.
 
-- [Project Overview](#-project-overview)
-- [Problem Statement](#-problem-statement)
-- [Proposed Solution](#-proposed-solution)
-- [How It Works](#-how-it-works)
-- [Features](#-features)
-- [Technologies Used](#-technologies-used)
-- [Application Screenshots](#-application-screenshots)
-- [Prediction Outputs](#-prediction-outputs)
-- [Project Structure](#-project-structure)
-- [Installation and Setup](#-installation-and-setup)
-- [Downloading the Pre-trained Model](#-downloading-the-pre-trained-model)
-- [Running the Application](#-running-the-application)
-- [Input Data Format](#-input-data-format)
-- [Applications and Usefulness](#-applications-and-usefulness)
-- [Future Improvements](#-future-improvements)
+<br>
 
----
+[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![NumPy](https://img.shields.io/badge/NumPy-Processing-013243?style=for-the-badge&logo=numpy&logoColor=white)](https://numpy.org/)
+[![Scikit-learn](https://img.shields.io/badge/Scikit--learn-ML-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![Docker](https://img.shields.io/badge/Docker-Supported-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 
-## 🌍 Project Overview
+[![GitHub Stars](https://img.shields.io/github/stars/kushagrawho/Agricultural-Runoff-Monitoring?style=flat-square)](https://github.com/kushagrawho/Agricultural-Runoff-Monitoring/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/kushagrawho/Agricultural-Runoff-Monitoring?style=flat-square)](https://github.com/kushagrawho/Agricultural-Runoff-Monitoring/network/members)
+[![Last Commit](https://img.shields.io/github/last-commit/kushagrawho/Agricultural-Runoff-Monitoring?style=flat-square)](https://github.com/kushagrawho/Agricultural-Runoff-Monitoring/commits/main)
+[![Repository Size](https://img.shields.io/github/repo-size/kushagrawho/Agricultural-Runoff-Monitoring?style=flat-square)](https://github.com/kushagrawho/Agricultural-Runoff-Monitoring)
 
-Agricultural runoff occurs when excess water flows over agricultural land and carries soil, fertilizers, pesticides, and other materials into nearby water bodies.
-
-This project uses satellite-image-based analysis and machine learning to identify land-cover characteristics and estimate areas that may be more vulnerable to agricultural runoff.
-
-The application processes uploaded satellite data and generates visual outputs that help users understand:
-
-- Vegetation conditions
-- Water-related features
-- Land-cover categories
-- Distance from water regions
-- Potential agricultural runoff risk
-
-The main objective is to make satellite-image analysis more accessible through a simple web-based interface.
+</div>
 
 ---
 
-## 🚨 Problem Statement
+## 📌 Project Overview
 
-Agricultural runoff is an important environmental concern because it can contribute to:
+Agricultural runoff is a major environmental concern. Excess water flowing over agricultural land can carry soil, fertilizers, pesticides, and other pollutants into nearby rivers, lakes, and other water bodies.
 
-- Soil erosion
-- Water pollution
-- Nutrient loss from agricultural fields
-- Transportation of fertilizers and pesticides into nearby water bodies
-- Degradation of aquatic ecosystems
+**Agricultural Runoff Monitoring Using Satellite Images** is a machine learning-based project designed to analyze satellite imagery, identify different land-cover categories, and estimate areas that may be vulnerable to agricultural runoff.
 
-Identifying potentially vulnerable agricultural areas can help support better environmental monitoring and agricultural planning.
+The application allows users to upload satellite data in `.npy` format and receive visual prediction results through a simple web interface.
 
-Traditional field-based monitoring can require considerable time and resources. Satellite imagery combined with machine learning provides an opportunity to analyze larger areas and identify patterns that may indicate runoff vulnerability.
+By combining satellite-band analysis, spectral indices, and a pre-trained Random Forest model, the system generates informative maps that support preliminary environmental monitoring.
 
----
+## 🎯 Problem Statement
+
+Agricultural runoff can negatively affect both agricultural productivity and surrounding ecosystems.
+
+Some major concerns include:
+
+- Soil erosion and loss of fertile topsoil.
+- Transportation of fertilizers and pesticides.
+- Nutrient pollution in nearby water bodies.
+- Degradation of aquatic ecosystems.
+- Difficulty identifying potentially vulnerable areas through field monitoring alone.
+
+There is a need for accessible analytical approaches that can help identify land-cover conditions and areas that may require closer environmental assessment.
 
 ## 💡 Proposed Solution
 
-This project provides a satellite-image analysis system that uses a pre-trained Random Forest machine learning model to classify land-cover conditions and estimate potential runoff risk.
+This project uses satellite imagery and machine learning to estimate agricultural runoff vulnerability.
 
-Users upload a satellite image array in `.npy` format through the web application.
+The system analyzes four satellite bands, calculates vegetation and water indices, performs land-cover classification, identifies water regions, and estimates runoff-risk categories.
 
-The system then:
+The complete workflow is accessible through a web application where users upload `.npy` files and view the generated results.
 
-1. Loads the uploaded satellite data.
-2. Preprocesses the satellite bands.
-3. Calculates vegetation and water indices.
-4. Uses a pre-trained machine learning model for land-cover classification.
-5. Identifies water regions.
-6. Calculates distance from water regions.
-7. Estimates runoff-risk categories.
-8. Displays visual results and a summary of the prediction.
+## ✨ Key Features
+
+| Feature | Description |
+|---|---|
+| 📤 Satellite Data Upload | Upload satellite imagery in `.npy` format |
+| 🛰️ Band Processing | Process Blue, Green, Red, and NIR bands |
+| 🌿 NDVI Analysis | Visualize vegetation conditions |
+| 💧 NDWI Analysis | Identify water-related features |
+| 🗺️ Land-Cover Classification | Classify different land-cover categories |
+| 🌊 Water Detection | Generate a water-region mask |
+| 📏 Distance Calculation | Calculate distance from detected water regions |
+| ⚠️ Runoff-Risk Estimation | Generate low, medium, and high risk categories |
+| 📊 Prediction Summary | Display the distribution of estimated risk categories |
+
+---
+
+## 🖥️ Application Preview
+
+<div align="center">
+
+### Application Interface
+
+![Application Interface](screenshots/application-home.png)
+
+*The web interface for uploading satellite data and viewing prediction results.*
+
+### Upload Satellite Data
+
+![NPY Upload](screenshots/npy-upload.png)
+
+*Upload a satellite data file in `.npy` format to begin analysis.*
+
+</div>
+
+---
+
+## 📸 Project Showcase
+
+The application generates multiple visual outputs to help interpret satellite data and the model's predictions.
+
+<table>
+<tr>
+<td width="50%" align="center">
+
+### 🛰️ RGB Satellite Image
+
+<img src="screenshots/rgb-output.png" width="100%" alt="RGB Satellite Image">
+
+Original satellite-band visualization.
+
+</td>
+<td width="50%" align="center">
+
+### 🌿 NDVI Map
+
+<img src="screenshots/ndvi-map.png" width="100%" alt="NDVI Map">
+
+Vegetation condition analysis.
+
+</td>
+</tr>
+
+<tr>
+<td width="50%" align="center">
+
+### 💧 NDWI Map
+
+<img src="screenshots/ndwi-map.png" width="100%" alt="NDWI Map">
+
+Water-related feature visualization.
+
+</td>
+<td width="50%" align="center">
+
+### 🗺️ Land-Cover Classification
+
+<img src="screenshots/land-cover-map.png" width="100%" alt="Land Cover Map">
+
+Predicted land-cover categories.
+
+</td>
+</tr>
+
+<tr>
+<td width="50%" align="center">
+
+### 🌊 Water Mask
+
+<img src="screenshots/water-mask.png" width="100%" alt="Water Mask">
+
+Detected water regions.
+
+</td>
+<td width="50%" align="center">
+
+### 📏 Distance to Water
+
+<img src="screenshots/distance-to-water.png" width="100%" alt="Distance to Water">
+
+Distance from the nearest detected water region.
+
+</td>
+</tr>
+
+<tr>
+<td width="50%" align="center">
+
+### ⚠️ Runoff-Risk Map
+
+<img src="screenshots/runoff-risk-map.png" width="100%" alt="Runoff Risk Map">
+
+Estimated agricultural runoff vulnerability.
+
+</td>
+<td width="50%" align="center">
+
+### 📊 Prediction Summary
+
+<img src="screenshots/prediction-summary.png" width="100%" alt="Prediction Summary">
+
+Distribution of low, medium, and high risk.
+
+</td>
+</tr>
+</table>
 
 ---
 
 ## ⚙️ How It Works
 
-The application follows this processing pipeline:
+The project follows a sequence of satellite-data processing and machine learning operations.
 
-```text
-       Satellite Data (.npy)
-                |
-                v
-        Data Preprocessing
-                |
-                v
-       Satellite Band Extraction
-                |
-                v
-       Vegetation and Water Indices
-                |
-                v
-       Machine Learning Model
-                |
-                v
-        Land-Cover Classification
-                |
-                v
-          Water Detection
-                |
-                v
-        Distance to Water
-                |
-                v
-       Agricultural Runoff Risk
-                |
-                v
-        Visual Prediction Results
+```mermaid
+flowchart TD
+    A["Satellite Data (.npy)"] --> B["Data Preprocessing"]
+    B --> C["Satellite Band Extraction"]
+    C --> D["NDVI and NDWI Calculation"]
+    D --> E["Random Forest Classification"]
+    E --> F["Land-Cover Prediction"]
+    F --> G["Water Region Detection"]
+    G --> H["Distance to Water Calculation"]
+    H --> I["Runoff-Risk Estimation"]
+    I --> J["Visual Prediction Results"]
+
+    style A fill:#d9f2df,stroke:#278344,color:#163b25
+    style E fill:#d9f2df,stroke:#278344,color:#163b25
+    style I fill:#fff0cc,stroke:#b8860b,color:#493700
+    style J fill:#d9f2df,stroke:#278344,color:#163b25
 ```
 
 ### 1. Satellite Band Processing
 
-The uploaded array contains four satellite bands:
+The uploaded satellite data contains four spectral bands:
 
-- Blue
-- Green
-- Red
-- Near Infrared (NIR)
+- **Blue**
+- **Green**
+- **Red**
+- **Near Infrared (NIR)**
 
-These bands are used to calculate additional spectral indices.
+These bands provide information about surface characteristics and vegetation.
 
-### 2. Vegetation Index (NDVI)
+### 2. Normalized Difference Vegetation Index (NDVI)
 
-The Normalized Difference Vegetation Index (NDVI) is used to understand vegetation conditions.
-
-Formula:
-
-```text
-NDVI = (NIR - Red) / (NIR + Red)
-```
-
-### 3. Water Index (NDWI)
-
-The Normalized Difference Water Index (NDWI) helps identify water-related features.
+NDVI is used to analyze vegetation conditions.
 
 Formula:
 
-```text
-NDWI = (Green - NIR) / (Green + NIR)
-```
+\[
+NDVI = \frac{NIR-Red}{NIR+Red}
+\]
+
+The resulting values help distinguish vegetation conditions across the analyzed area.
+
+### 3. Normalized Difference Water Index (NDWI)
+
+NDWI is used to identify water-related features.
+
+Formula:
+
+\[
+NDWI = \frac{Green-NIR}{Green+NIR}
+\]
 
 ### 4. Land-Cover Classification
 
-A pre-trained Random Forest model classifies pixels into the following categories:
+A pre-trained Random Forest model classifies the satellite pixels into six categories.
 
-| Class | Land-Cover Category |
+| Class ID | Category |
 |---|---|
 | 0 | Water |
 | 1 | Cropland |
@@ -158,146 +253,121 @@ A pre-trained Random Forest model classifies pixels into the following categorie
 | 4 | Bare Soil |
 | 5 | Other |
 
-### 5. Water Detection and Distance Calculation
+### 5. Water Detection
 
-The system identifies water regions and calculates the distance of other pixels from the nearest detected water region.
+The predicted land-cover information and NDWI values are used to identify water regions.
 
-The distance calculation uses a pixel size of 10 metres.
+### 6. Distance to Water
 
-### 6. Runoff-Risk Estimation
+The system calculates the distance of pixels from the nearest detected water region using a distance transformation.
 
-The system uses land-cover predictions, vegetation conditions, and distance from water to estimate runoff-risk categories.
+The calculation uses a pixel size of 10 metres.
 
-The final output represents three categories:
+### 7. Runoff-Risk Estimation
 
-- **Low Risk**
-- **Medium Risk**
-- **High Risk**
+The system combines land-cover predictions, vegetation conditions, and distance from water to estimate runoff-risk categories.
 
-The results are intended as an estimate of potential runoff vulnerability, not a direct measurement of actual runoff.
+The output contains:
+
+- 🟢 Low Risk
+- 🟡 Medium Risk
+- 🔴 High Risk
+
+The final result is a model-based estimate of potential runoff vulnerability.
 
 ---
 
-## ✨ Features
+## 🧠 Machine Learning Model
 
-- Simple web-based interface
-- Upload satellite data in `.npy` format
-- Automatic satellite-band preprocessing
-- NDVI visualization
-- NDWI visualization
-- Land-cover classification
-- Water-region identification
-- Distance-to-water visualization
-- Agricultural runoff-risk estimation
-- Low, medium, and high risk visualization
-- Prediction summary with risk percentages
+The project uses a pre-trained **Random Forest classifier** for land-cover classification.
+
+The model works with six input features:
+
+1. Blue band
+2. Green band
+3. Red band
+4. Near Infrared band
+5. NDVI
+6. NDWI
+
+The predicted land-cover categories are subsequently used in the runoff-risk estimation process.
+
+### Download the Pre-trained Model
+
+The trained model is hosted separately on Kaggle because of its large file size.
+
+<div align="center">
+
+<a href="https://www.kaggle.com/datasets/singhkushagra1b/agricultural-runoff-model">
+
+<img src="https://img.shields.io/badge/⬇%20DOWNLOAD%20MODEL-KAGGLE-20BEFF?style=for-the-badge&logo=kaggle&logoColor=white">
+
+</a>
+
+**[Open Agricultural Runoff Model on Kaggle](https://www.kaggle.com/datasets/singhkushagra1b/agricultural-runoff-model)**
+
+</div>
+
+After downloading the dataset:
+
+1. Extract the downloaded file if it is compressed.
+2. Locate `model.joblib`.
+3. Create a folder named `model` inside the `Project` directory.
+4. Place the model file inside that folder.
+
+Expected location:
+
+```text
+Project/
+└── model/
+    └── model.joblib
+```
+
+**Important:** The model file must be named exactly `model.joblib`. The application requires this file to perform predictions.
 
 ---
 
 ## 🛠️ Technologies Used
 
+<div align="center">
+
 | Technology | Purpose |
 |---|---|
-| Python | Main programming language |
-| FastAPI | Backend web framework |
-| NumPy | Satellite array processing |
-| Scikit-learn | Machine learning model support |
-| Random Forest | Land-cover classification |
-| Joblib | Loading the pre-trained model |
-| Matplotlib | Generating visualizations |
-| SciPy | Distance transformation calculations |
-| HTML, CSS, JavaScript | Web application interface |
-| Docker | Containerization and deployment |
+| ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) | Main programming language |
+| ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white) | Backend application |
+| ![NumPy](https://img.shields.io/badge/NumPy-013243?logo=numpy&logoColor=white) | Numerical and array processing |
+| ![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?logo=scikitlearn&logoColor=white) | Machine learning |
+| ![Joblib](https://img.shields.io/badge/Joblib-Model%20Loading-555555) | Model loading |
+| ![Matplotlib](https://img.shields.io/badge/Matplotlib-Visualization-11557C) | Output visualization |
+| ![SciPy](https://img.shields.io/badge/SciPy-8CAAE6?logo=scipy&logoColor=white) | Distance transformation |
+| ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white) | Containerization |
+| HTML / CSS / JavaScript | Web interface |
 
----
-
-## 🖥️ Application Screenshots
-
-### Application Interface
-
-![Application Interface](screenshots/application-home.png)
-
-### Satellite Data Upload
-
-![Satellite Data Upload](screenshots/npy-upload.png)
-
----
-
-## 📊 Prediction Outputs
-
-The application generates multiple visual outputs after processing the uploaded satellite data.
-
-### 1. RGB Satellite Image
-
-Displays the RGB representation of the uploaded satellite data.
-
-![RGB Satellite Image](screenshots/rgb-output.png)
-
-### 2. NDVI Map
-
-Displays vegetation conditions using the Normalized Difference Vegetation Index.
-
-![NDVI Map](screenshots/ndvi-map.png)
-
-### 3. NDWI Map
-
-Displays water-related features using the Normalized Difference Water Index.
-
-![NDWI Map](screenshots/ndwi-map.png)
-
-### 4. Land-Cover Classification
-
-Displays the predicted land-cover categories.
-
-![Land Cover Classification](screenshots/land-cover-map.png)
-
-### 5. Water Mask
-
-Displays the water regions identified by the system.
-
-![Water Mask](screenshots/water-mask.png)
-
-### 6. Distance to Water
-
-Displays the calculated distance of pixels from the nearest detected water region.
-
-![Distance to Water](screenshots/distance-to-water.png)
-
-### 7. Agricultural Runoff-Risk Map
-
-Displays the estimated runoff-risk categories.
-
-![Agricultural Runoff Risk Map](screenshots/runoff-risk-map.png)
-
-### 8. Prediction Summary
-
-Displays the percentage distribution of low-, medium-, and high-risk areas.
-
-![Prediction Summary](screenshots/prediction-summary.png)
+</div>
 
 ---
 
 ## 📁 Project Structure
 
-The main project directory is organized as follows:
-
 ```text
-Agricultural-Runoff-Monitoring-using-Satellite-Images/
+Agricultural-Runoff-Monitoring/
 │
 ├── Project/
 │   │
-│   ├── app.py                  # FastAPI application
-│   ├── inference.py            # Satellite processing and prediction
-│   ├── index.html              # Web application interface, if present
-│   ├── requirements.txt        # Python dependencies
-│   ├── Dockerfile              # Docker configuration
+│   ├── app.py
+│   ├── inference.py
+│   ├── index.html
+│   ├── requirements.txt
+│   ├── Dockerfile
 │   │
 │   ├── model/
-│   │   └── model.joblib        # Pre-trained ML model (download separately)
+│   │   └── model.joblib
 │   │
-│   ├── samples/                # Sample satellite input files, if included
+│   ├── samples/
+│   │   └── sample satellite data files
 │   │
-│   └── screenshots/            # Application and prediction screenshots
+│   └── screenshots/
+│       ├── project-banner.png
 │       ├── application-home.png
 │       ├── npy-upload.png
 │       ├── rgb-output.png
@@ -312,31 +382,29 @@ Agricultural-Runoff-Monitoring-using-Satellite-Images/
 └── README.md
 ```
 
-*Note: The structure above describes the main application files. Optional files and folders may differ depending on the repository version.*
+*The model is downloaded separately from Kaggle and should be placed in the `Project/model/` directory.*
 
 ---
 
 ## 🚀 Installation and Setup
 
-Follow these instructions to download and run the project on your local machine.
+Follow these steps to run the project locally.
 
 ### Prerequisites
 
-Install the following before starting:
+Make sure the following are installed:
 
 - Python 3.10 or later
 - Git
-- pip (Python package manager)
+- pip
 
 ### Step 1: Clone the Repository
-
-Open a terminal or command prompt and execute:
 
 ```bash
 git clone https://github.com/kushagrawho/Agricultural-Runoff-Monitoring.git
 ```
 
-### Step 2: Navigate to the Project Directory
+### Step 2: Navigate to the Project Folder
 
 ```bash
 cd Agricultural-Runoff-Monitoring/Project
@@ -348,7 +416,7 @@ cd Agricultural-Runoff-Monitoring/Project
 python -m venv venv
 ```
 
-Activate the environment.
+Activate it.
 
 **Windows:**
 
@@ -368,166 +436,157 @@ source venv/bin/activate
 pip install -r requirements.txt
 ```
 
----
+### Step 5: Download the Machine Learning Model
 
-## 🤖 Downloading the Pre-trained Model
+Download the model from:
 
-The pre-trained machine learning model is hosted separately on Kaggle because of its large file size.
+https://www.kaggle.com/datasets/singhkushagra1b/agricultural-runoff-model
 
-**Download the model from Kaggle:**
-
-[Download Agricultural Runoff Model – Kaggle](https://www.kaggle.com/datasets/singhkushagra1b/agricultural-runoff-model)
-
-Follow these steps:
-
-1. Open the Kaggle dataset link.
-2. Download the dataset containing `model.joblib`.
-3. Extract the downloaded files if they are compressed.
-4. Create a folder named `model` inside the `Project` directory if it does not already exist.
-5. Place `model.joblib` inside that folder.
-
-After downloading, the expected structure should be:
+Place the downloaded `model.joblib` file inside:
 
 ```text
-Project/
-│
-├── model/
-│   └── model.joblib
-│
-├── app.py
-├── inference.py
-├── requirements.txt
-└── ...
+Project/model/model.joblib
 ```
 
-**Important:** The model file must be named exactly `model.joblib` and must be placed inside the `Project/model/` directory.
+### Step 6: Start the Application
 
-The model is required for prediction. The application will not be able to perform predictions if this file is missing.
-
----
-
-## ▶️ Running the Application
-
-After installing dependencies and placing the model file in the correct directory, start the application from the `Project` directory:
+From the `Project` directory, run:
 
 ```bash
 uvicorn app:app --host 0.0.0.0 --port 7860
 ```
 
-Open your browser and visit:
+### Step 7: Open the Application
+
+Visit the following address in your browser:
 
 ```text
 http://localhost:7860
 ```
 
-The application should be accessible through the local web address.
+You can now upload a satellite `.npy` file and view the prediction results.
 
 ---
 
-## 📥 Input Data Format
+## 📥 Input Data Requirements
 
-The application accepts satellite data files in `.npy` format.
+The application accepts satellite data in NumPy `.npy` format.
 
-The uploaded array should contain four satellite bands:
+The input should contain four bands:
 
-1. Blue
-2. Green
-3. Red
-4. Near Infrared (NIR)
+| Band Index | Band |
+|---|---|
+| 0 | Blue |
+| 1 | Green |
+| 2 | Red |
+| 3 | Near Infrared |
 
-The expected input is a three-dimensional NumPy array with the four bands represented either in the last dimension or the first dimension.
-
-Examples:
+The expected array dimensions are:
 
 ```python
 (height, width, 4)
 ```
 
-or
+or:
 
 ```python
 (4, height, width)
 ```
 
-The uploaded file must:
-
-- Have the `.npy` extension.
-- Contain valid numerical satellite data.
-- Include all four required bands.
-- Follow the expected band ordering.
-
-Example of loading an input file using NumPy:
+Example of reading the input file:
 
 ```python
 import numpy as np
 
-satellite_data = np.load("satellite_data.npy")
+data = np.load("satellite_data.npy")
 
-print(satellite_data.shape)
-print(satellite_data.dtype)
+print("Shape:", data.shape)
+print("Data type:", data.dtype)
 ```
+
+Input requirements:
+
+- File extension must be `.npy`.
+- Data must contain valid numerical values.
+- All four required satellite bands must be present.
+- The band order must match the expected input format.
 
 ---
 
 ## 🌱 Applications and Usefulness
 
-This project can support environmental monitoring and agricultural analysis in several ways:
+### 🌾 Agricultural Monitoring
 
-### Agricultural Monitoring
+Helps identify cropland, vegetation, bare soil, and other land-cover conditions.
 
-Helps identify cropland, vegetation, bare soil, and other land-cover categories.
+### 💧 Water-Related Analysis
 
-### Water-Related Analysis
+Helps visualize detected water regions and their spatial relationship with surrounding land.
 
-Helps visualize water regions and their spatial relationship with surrounding land.
+### ⚠️ Runoff Vulnerability Assessment
 
-### Runoff Vulnerability Assessment
+Highlights areas that may be more vulnerable to agricultural runoff based on model predictions and analysis rules.
 
-Highlights areas that may have greater potential vulnerability to agricultural runoff based on the model's classification and analysis rules.
+### 🌍 Environmental Monitoring
 
-### Environmental Planning
+Can support preliminary environmental assessment and help identify areas that may need further investigation.
 
-Can support preliminary assessment and help identify areas that may require closer environmental monitoring.
+### 🎓 Academic and Research Applications
 
-### Research and Education
-
-Provides an example of combining satellite imagery, spectral indices, machine learning, and visualization for environmental analysis.
+Demonstrates how satellite imagery, spectral indices, machine learning, and visualization can be combined to address environmental monitoring problems.
 
 ---
 
-## 🔮 Future Improvements
+## 🔮 Future Scope
 
-Potential future improvements include:
+Possible improvements include:
 
-- Support for additional satellite-data formats.
-- Improved model accuracy using larger and more diverse datasets.
-- Enhanced prediction evaluation and validation.
-- More detailed environmental indicators.
+- Support for additional satellite data formats.
+- Improved model performance using larger and more diverse datasets.
+- More detailed prediction evaluation.
+- Enhanced environmental indicators.
 - Improved visualization and reporting.
-- Comparison of predictions across different satellite observations.
+- Comparison of predictions across multiple satellite observations.
+- Integration of additional environmental factors into risk estimation.
 
 ---
 
 ## ⚠️ Disclaimer
 
-The generated runoff-risk maps represent model-based estimates derived from satellite-band information, land-cover classification, vegetation indices, and distance from detected water regions.
+The runoff-risk results generated by this application are model-based estimates.
 
-They should be treated as preliminary analytical outputs rather than direct measurements of runoff, soil erosion, or water pollution.
+They are derived from satellite-band information, vegetation and water indices, land-cover classification, and distance from detected water regions.
 
-Actual runoff conditions can also depend on rainfall intensity, soil properties, slope, drainage, agricultural practices, and other environmental factors.
+They do not represent direct measurements of actual runoff, soil erosion, or water pollution.
+
+Real-world runoff conditions may also depend on rainfall, soil properties, terrain slope, drainage, agricultural practices, and other environmental factors.
+
+The outputs should therefore be used for preliminary analysis and educational or research purposes, not as a replacement for field measurements or professional environmental assessment.
 
 ---
 
 ## 👨‍💻 Author
 
-**Kushagra Singh**
+<div align="center">
 
-GitHub: [kushagrawho](https://github.com/kushagrawho)
+### Kushagra Singh
 
-Project Repository: [Agricultural Runoff Monitoring Using Satellite Images](https://github.com/kushagrawho/Agricultural-Runoff-Monitoring)
+[![GitHub](https://img.shields.io/badge/GitHub-kushagrawho-181717?style=for-the-badge&logo=github)](https://github.com/kushagrawho)
 
-Pre-trained Model: [Kaggle Dataset](https://www.kaggle.com/datasets/singhkushagra1b/agricultural-runoff-model)
+[![Repository](https://img.shields.io/badge/Project-Agricultural%20Runoff%20Monitoring-228B22?style=for-the-badge&logo=github)](https://github.com/kushagrawho/Agricultural-Runoff-Monitoring)
+
+[![Kaggle](https://img.shields.io/badge/Model-Kaggle-20BEFF?style=for-the-badge&logo=kaggle)](https://www.kaggle.com/datasets/singhkushagra1b/agricultural-runoff-model)
+
+</div>
 
 ---
 
-⭐ If you find this project useful, consider giving the repository a star on GitHub!
+<div align="center">
+
+### 🌍 Turning Satellite Data into Environmental Insights
+
+Built with Python, Machine Learning, and Satellite Image Analysis.
+
+**If you find this project useful, please consider giving it a ⭐ on GitHub!**
+
+</div>
