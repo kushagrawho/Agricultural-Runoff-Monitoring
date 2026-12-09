@@ -72,6 +72,11 @@ The complete workflow is accessible through a web application where users upload
 | 📊 Prediction Summary | Display the distribution of estimated risk categories |
 
 ---
+## Architecture
+
+The diagram below illustrates how data and requests flow through the project components:
+
+![Project Architecture Diagram](./screenshots/architecture.png)
 
 ## 🖥️ Application Preview
 
